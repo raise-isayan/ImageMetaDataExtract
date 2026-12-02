@@ -48,18 +48,18 @@ public class ImageMetaData {
         return group;
     }
 
-    public List<ImageRowData> getMetaData() {
-        List<ImageRowData> views = new ArrayList<>();
+    public List<ImageMetaView> getMetaData() {
+        List<ImageMetaView> views = new ArrayList<>();
         for (Directory directory : this.metadata.getDirectories()) {
             for (Tag tag : directory.getTags()) {
-                views.add(new ImageRowData(directory, tag));
+                views.add(new ImageMetaView(directory, tag));
             }
         }
         return views;
     }
 
     public boolean hasMetaData() {
-        List<ImageRowData> views = getMetaData();
+        List<ImageMetaView> views = getMetaData();
         return !views.isEmpty();
     }
 
@@ -98,26 +98,51 @@ public class ImageMetaData {
     private final static EnumSet<FileType> SUPPORT_FILE_TYPES = EnumSet.of(
             FileType.Jpeg,
             FileType.Tiff,
-            FileType.Arw,
-            FileType.Cr2,
-            FileType.Nef,
-            FileType.Orf,
-            FileType.Rw2,
             FileType.Psd,
+            FileType.Dng,
             FileType.Png,
             FileType.Bmp,
             FileType.Gif,
             FileType.Ico,
             FileType.Pcx,
-            FileType.WebP,
-            FileType.Raf,
-            FileType.Avi,
+            FileType.Riff,
             FileType.Wav,
+            FileType.Avi,
+            FileType.WebP,
             FileType.QuickTime,
             FileType.Mp4,
-            FileType.Mp3,
+            FileType.Heif,
+            FileType.Avif,
             FileType.Eps,
-            FileType.Heif
+            FileType.Mp3,
+            FileType.Arw,
+            FileType.Crw,
+            FileType.Cr2,
+            FileType.Nef,
+            FileType.Orf,
+            FileType.Raf,
+            FileType.Rw2,
+            FileType.Crx,
+            FileType.GoPro,
+            FileType.Kdc,
+            FileType.ThreeFR,
+            FileType.Pef,
+            FileType.Srw,
+            FileType.Aac,
+            FileType.Asf,
+            FileType.Cfbf,
+            FileType.Flv,
+            FileType.Indd,
+            FileType.Mxf,
+            FileType.Pdf,
+            FileType.Qxp,
+            FileType.Ram,
+            FileType.Rtf,
+            FileType.Sit,
+            FileType.Sitx,
+            FileType.Swf,
+            FileType.Vob,
+            FileType.Zip
     );
 
     public static boolean supportFileType(FileType fileType) {

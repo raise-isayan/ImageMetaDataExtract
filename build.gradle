@@ -66,7 +66,7 @@ dependencies {
     implementation 'net.portswigger.burp.extensions:montoya-api:2026.7'
 
     // https://mvnrepository.com/artifact/com.drewnoakes/metadata-extractor
-    implementation 'com.drewnoakes:metadata-extractor:2.20.0'
+    implementation 'com.drewnoakes:metadata-extractor:2.22.0'
 
     // https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter-api
     testImplementation 'org.junit.jupiter:junit-jupiter:5.14.4'
@@ -80,10 +80,10 @@ dependencies {
     testImplementation 'net.portswigger.burp.extensions:montoya-api:2026.7'
 
     // https://mvnrepository.com/artifact/com.drewnoakes/metadata-extractor
-    testImplementation 'com.drewnoakes:metadata-extractor:2.21.0'
+    testImplementation 'com.drewnoakes:metadata-extractor:2.22.0'
 
    // https://mvnrepository.com/artifact/com.google.code.gson/gson
-    testImplementation 'com.google.code.gson:gson:2.14.0'
+    testImplementation 'com.google.code.gson:gson:2.15.0'
 
     // https://github.com/raise-isayan/BurpExtensionCommons
     testImplementation fileTree(dir: 'libs', include: ['*.jar'])

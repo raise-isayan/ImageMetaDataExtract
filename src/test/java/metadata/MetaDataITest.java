@@ -109,7 +109,7 @@ public class MetaDataITest {
                     System.out.println("FileTypeExtension:" + metadata.getFileTypeExtension());
                     System.out.println("FileMimeType:" + metadata.getFileMimeType());
                     assertTrue(metadata.hasMetaData());
-                    for (ImageRowData view : metadata.getMetaData()) {
+                    for (ImageMetaView view : metadata.getMetaData()) {
                         System.out.println(view.getTag().getDirectoryName() + ">" + view.getTag().getTagName() + ":" + view.getTag().toString());
                         System.out.println("\tTagTypeHex:" + view.getTag().getTagTypeHex());
                         System.out.println("\tTagName:" + view.getTag().getTagName());
@@ -146,7 +146,7 @@ public class MetaDataITest {
                         if (!metadata.hasMetaData()) {
                             continue;
                         }
-                        for (ImageRowData view : metadata.getMetaData()) {
+                        for (ImageMetaView view : metadata.getMetaData()) {
                             System.out.println(view.getTag().getDirectoryName() + ">" + view.getTag().getTagName() + ":" + view.getTag().toString());
                             System.out.println("\tTagTypeHex:" + view.getTag().getTagTypeHex());
                             System.out.println("\tTagName:" + view.getTag().getTagName());

@@ -88,13 +88,16 @@ public class MetaDataTab extends javax.swing.JPanel implements IBurpMessageTab {
     private javax.swing.JTable tableMetaData;
     // End of variables declaration//GEN-END:variables
 
-    private MetaDataModel modelMetaData = null;
+//    private MetaDataModel modelMetaData = null;
+    private ImageMetaModel modelMetaData = null;
+
     private HttpRequestResponse httpRequestResponse;
 
     private final ImageMetaExtract metaData = new ImageMetaExtract();
 
     private void customizeComponents() {
-        this.modelMetaData = new MetaDataModel(this.tableMetaData.getModel());
+//        this.modelMetaData = new MetaDataModel(this.tableMetaData.getModel());
+        this.modelMetaData = new ImageMetaModel(this.tableMetaData.getModel());
         this.tableMetaData.setModel(this.modelMetaData);
         this.tableMetaData.setAutoCreateRowSorter(true);
 
@@ -130,9 +133,9 @@ public class MetaDataTab extends javax.swing.JPanel implements IBurpMessageTab {
         this.httpRequestResponse = httpRequestResponse;
         HttpResponseWapper wrapResponse = new HttpResponseWapper(this.httpRequestResponse.response());
         if (wrapResponse.hasHttpResponse()) {
-            SwingWorker swText = new SwingWorker<List<ImageRowData>, Object>() {
+            SwingWorker swText = new SwingWorker<List<ImageMetaView>, Object>() {
                 @Override
-                protected List<ImageRowData> doInBackground() throws Exception {
+                protected List<ImageMetaView> doInBackground() throws Exception {
                     ByteArrayInputStream istm = new ByteArrayInputStream(wrapResponse.getBodyByte());
                     ImageMetaData meta = metaData.getMetaData(istm);
                     return meta.getMetaData();
@@ -145,10 +148,10 @@ public class MetaDataTab extends javax.swing.JPanel implements IBurpMessageTab {
                 @Override
                 protected void done() {
                     try {
-                        List<ImageRowData> views = get();
+                        List<ImageMetaView> views = get();
                         modelMetaData.removeAll();
-                        for (ImageRowData view : views) {
-                            modelMetaData.addRow(view);
+                        for (ImageMetaView view : views) {
+                            modelMetaData.addBean(view);
                         }
                     } catch (InterruptedException | ExecutionException ex) {
                         logger.log(Level.SEVERE, ex.getMessage(), ex);

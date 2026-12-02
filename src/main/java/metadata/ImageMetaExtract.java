@@ -83,7 +83,7 @@ public class ImageMetaExtract {
                     ImageMetaExtract imageMeta = new ImageMetaExtract();
                     ImageMetaData meta = imageMeta.getMetaData(new FileInputStream(file));
                     System.out.println("Category\tTagName\tTagType\tDescription");
-                    for (ImageRowData view : meta.getMetaData()) {
+                    for (ImageMetaView view : meta.getMetaData()) {
                         System.out.print(view.getTag().getDirectoryName());
                         System.out.print("\t");
                         System.out.print(view.getTag().getTagName());
