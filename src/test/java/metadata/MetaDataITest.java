@@ -177,10 +177,10 @@ public class MetaDataITest {
                 System.out.println("FileTypeName:" + metadata.getFileTypeName());
                 System.out.println("FileTypeExtension:" + metadata.getFileTypeExtension());
                 System.out.println("FileMimeType:" + metadata.getFileMimeType());
-                Map<String, List<ImageRowData>> metaGroup = metadata.getMetaDataGrop();
+                Map<String, List<ImageMetaView>> metaGroup = metadata.getMetaDataGrop();
                 for (String key : metaGroup.keySet()) {
-                    List<ImageRowData> views = metaGroup.get(key);
-                    for (ImageRowData view : views) {
+                    List<ImageMetaView> views = metaGroup.get(key);
+                    for (ImageMetaView view : views) {
                         System.out.println(view.getTag().getDirectoryName() + ">" + view.getTag().getTagName() + ":" + view.getTag().toString());
                         System.out.println("\tTagTypeHex:" + view.getTag().getTagTypeHex());
                         System.out.println("\tTagName:" + view.getTag().getTagName());

@@ -30,7 +30,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import metadata.ImageMetaData;
 import metadata.ImageMetaExtract;
-import metadata.ImageRowData;
+import metadata.ImageMetaView;
 
 /**
  *
@@ -77,9 +77,9 @@ public class ImageMetaDataScan extends SignatureScanBase<ImageMetaDataIssueItem>
                 }
                 ImageMetaData imageMeta = meta.getMetaData(new ByteArrayInputStream(wrapResponse.getBodyByte()));
                 if (imageMeta.hasMetaData()) {
-                    Map<String, List<ImageRowData>> metaGroup = imageMeta.getMetaDataGrop();
+                    Map<String, List<ImageMetaView>> metaGroup = imageMeta.getMetaDataGrop();
                     for (String key : metaGroup.keySet()) {
-                        List<ImageRowData> rows = metaGroup.get(key);
+                        List<ImageMetaView> rows = metaGroup.get(key);
                         /* Content-Type Mismatch */
                         String mimeType = wrapResponse.getContentMimeType();
                         if (mimeType != null
@@ -267,7 +267,7 @@ public class ImageMetaDataScan extends SignatureScanBase<ImageMetaDataIssueItem>
                     buff.append(HttpUtil.toHtmlEncode(markItem.getCategory()));
                     buff.append("</strong>");
                     buff.append("<table>");
-                    for (ImageRowData row : markItem.getMetaRows()) {
+                    for (ImageMetaView row : markItem.getMetaRows()) {
                         buff.append("<tr>");
                         buff.append("<td>");
                         buff.append(HttpUtil.toHtmlEncode(row.getTag().getTagName()));

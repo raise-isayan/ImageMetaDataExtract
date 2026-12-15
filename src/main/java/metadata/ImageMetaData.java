@@ -36,12 +36,12 @@ public class ImageMetaData {
         return Arrays.asList(this.metadata.getDirectories());
     }
 
-    public Map<String, List<ImageRowData>> getMetaDataGrop() {
-        Map<String, List<ImageRowData>> group = new TreeMap<>();
+    public Map<String, List<ImageMetaView>> getMetaDataGrop() {
+        Map<String, List<ImageMetaView>> group = new TreeMap<>();
         for (Directory directory : this.metadata.getDirectories()) {
-            List<ImageRowData> views = new ArrayList<>();
+            List<ImageMetaView> views = new ArrayList<>();
             for (Tag tag : directory.getTags()) {
-                views.add(new ImageRowData(directory, tag));
+                views.add(new ImageMetaView(directory, tag));
             }
             group.put(directory.getName(), views);
         }
